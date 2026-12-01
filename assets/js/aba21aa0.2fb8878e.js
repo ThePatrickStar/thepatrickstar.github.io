@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkthepatrickstar_github_io=self.webpackChunkthepatrickstar_github_io||[]).push([[5742],{7093:t=>{t.exports=JSON.parse('{"name":"docusaurus-plugin-content-docs","id":"default"}')}}]);

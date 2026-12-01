@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#172135"/>
+  <rect x="7" y="8" width="5" height="5" rx="1" fill="#2a78d6"/>
+  <rect x="13.5" y="8" width="5" height="5" rx="1" fill="#1baf7a"/>
+  <rect x="20" y="8" width="5" height="5" rx="1" fill="#eb6834"/>
+  <text x="16" y="25.5" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#ffffff">YL</text>
+</svg>

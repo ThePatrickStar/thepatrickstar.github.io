@@ -1,27 +1,68 @@
-name: Build and Deploy
+name: Deploy
+
+# Builds the site and publishes it to the gh-pages branch, which GitHub Pages serves.
+# A failing test or check stops the job, and the live site stays as it was.
+
 on:
   push:
-    # Sequence of patterns matched against refs/heads
-    branches-ignore:
-      - 'main'
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
-  build-and-deploy:
-    concurrency: ci-${{ github.ref }} # Recommended if you intend to make multiple deployments in quick succession.
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v3
-
-      - name: Install and Build 🔧 # This example project is built using npm and outputs the result to the 'build' folder. Replace with the commands required to build your project, or remove this step entirely if your site is pre-built.
-        run: |
-          npm ci
-          npm run build
-
-      - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Check out the source
+        uses: actions/checkout@v7
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: gh-pages
-          folder: build # The folder the action should deploy.
+          # The build does not need to push, so it does not keep the token.
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the built site
+        run: npm run check
+
+      - name: Check out the published site
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Publish
+        run: |
+          find gh-pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R build/client/. gh-pages/
+          cd gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The built site is unchanged. Nothing to publish."
+            exit 0
+          fi
+          git commit --message "Deploy ${GITHUB_SHA}"
+          git push

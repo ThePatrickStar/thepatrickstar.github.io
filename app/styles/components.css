@@ -1,0 +1,721 @@
+/* Components. Each block below styles one component in app/components or one page pattern. */
+
+/* ---------- Page heading ---------- */
+
+.page-head h1 + p {
+  margin-top: var(--space-3);
+}
+
+.lede {
+  font-size: var(--text-lead);
+  line-height: 1.34;
+  letter-spacing: -0.004em;
+}
+
+.note {
+  max-width: var(--measure-small);
+  font-family: var(--sans);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ---------- Home: introduction ---------- */
+
+.intro {
+  align-items: start;
+}
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--wash);
+}
+
+.name-zh {
+  margin-left: 0.25em;
+  font-size: 0.5em;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.role {
+  margin-top: var(--space-2);
+  font-family: var(--sans);
+  font-size: var(--text-body);
+  line-height: 1.35;
+}
+
+.role span {
+  display: block;
+}
+
+.role-secondary {
+  color: var(--ink-soft);
+}
+
+.intro .prose {
+  margin-top: var(--space-3);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem var(--space-3);
+  margin-top: var(--space-3);
+  font-family: var(--sans);
+  font-size: var(--text-small);
+}
+
+@media (max-width: 46rem) {
+  .intro .row-when {
+    width: 7.5rem;
+    margin-bottom: var(--space-3);
+  }
+}
+
+/* ---------- Record strip: one square per paper ---------- */
+
+.record {
+  position: relative;
+}
+
+.record-rows > * + * {
+  margin-top: 0;
+}
+
+.record-row {
+  align-items: center;
+  min-height: 1.5rem;
+}
+
+.record-cells {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.cell {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--theme-other);
+}
+
+/* The hit area covers the gaps around a square, so the pointer never falls between two. */
+.cell::before {
+  content: "";
+  position: absolute;
+  inset: -6px -1px;
+}
+
+.cell[data-theme="fuzzing"],
+.swatch[data-theme="fuzzing"] {
+  background: var(--theme-fuzzing);
+}
+
+.cell[data-theme="ai"],
+.swatch[data-theme="ai"] {
+  background: var(--theme-ai);
+}
+
+.cell[data-theme="agents"],
+.swatch[data-theme="agents"] {
+  background: var(--theme-agents);
+}
+
+.cell[data-theme="other"],
+.swatch[data-theme="other"] {
+  background: var(--theme-other);
+}
+
+.cell[data-minor] {
+  opacity: 0.42;
+}
+
+.cell:hover,
+.cell[data-active] {
+  opacity: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.record-total {
+  margin-left: 0.6rem;
+  color: var(--ink-faint);
+}
+
+.record-tip {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: min(22rem, 100%);
+  padding: 0.45rem 0.7rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-small);
+  line-height: 1.3;
+  pointer-events: none;
+  transform: translateY(calc(-100% - 12px));
+}
+
+.record-tip .meta {
+  display: block;
+  margin-top: 0.15rem;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem var(--space-3);
+  margin-top: var(--space-3);
+  font-family: var(--sans);
+  font-size: var(--text-small);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend .meta {
+  color: var(--ink-faint);
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--theme-other);
+}
+
+.record figcaption {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 30rem) {
+  .cell {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* ---------- Publications ---------- */
+
+.pub {
+  scroll-margin-top: var(--space-4);
+}
+
+.pub-venue {
+  line-height: 1.35;
+}
+
+.pub-venue .swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.45rem;
+  vertical-align: 1px;
+}
+
+.pub-venue .venue {
+  color: var(--ink);
+}
+
+.pub-venue .rank {
+  display: block;
+  color: var(--ink-faint);
+}
+
+.pub-title {
+  line-height: 1.3;
+}
+
+.pub-title a {
+  text-decoration-color: var(--rule);
+}
+
+.pub-authors {
+  max-width: var(--measure-small);
+  margin-top: 0.2rem;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.pub-authors .self {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pub-authors sup {
+  font-size: 0.75em;
+  line-height: 0;
+  color: var(--accent);
+}
+
+.pub-note {
+  margin-top: 0.15rem;
+  font-size: var(--text-small);
+  font-style: italic;
+}
+
+.pub:target .row-what,
+.pub[data-highlighted] .row-what {
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 0.45rem var(--accent-soft);
+  border-radius: 2px;
+}
+
+.year-head {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--space-3);
+}
+
+.year:first-child .year-head {
+  margin-top: 0;
+}
+
+.year-head h2,
+.year-head h3 {
+  font-family: var(--mono);
+  font-size: var(--text-mid);
+  font-weight: 600;
+  font-variant-caps: normal;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.year-head + .rows {
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 46rem) {
+  .pub-venue .rank {
+    display: inline;
+    margin-left: 0.6rem;
+  }
+}
+
+/* ---------- Publication filters ---------- */
+
+.filters {
+  display: grid;
+  gap: var(--space-2);
+  font-family: var(--sans);
+  font-size: var(--text-small);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--ink-faint);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chip .meta {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.filter-status {
+  color: var(--ink-soft);
+}
+
+.empty {
+  padding: var(--space-3);
+  border-radius: 4px;
+  background: var(--wash);
+  font-family: var(--sans);
+  font-size: var(--text-small);
+}
+
+/* ---------- Research map ---------- */
+
+.map {
+  margin-top: var(--space-3);
+}
+
+.map-layers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.map-layer,
+.map-whole {
+  padding: var(--space-2) 0.9rem 0.9rem;
+  border-radius: 4px;
+  background: var(--wash);
+  font-family: var(--sans);
+  font-size: var(--text-small);
+  line-height: 1.35;
+}
+
+.map-layer h3,
+.map-whole h3 {
+  font-size: var(--text-small);
+}
+
+.map-layer .meta,
+.map-whole .meta {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--ink-faint);
+}
+
+.map-layer p,
+.map-whole p {
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+}
+
+.map-works {
+  margin-top: var(--space-2);
+}
+
+.map-works li + li {
+  margin-top: 0.2rem;
+}
+
+.map-whole {
+  margin-top: var(--space-2);
+}
+
+.map figcaption {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 40rem) {
+  .map-layers {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Lists with a date or label in the margin ---------- */
+
+.item-title {
+  line-height: 1.3;
+}
+
+.item-title a {
+  text-decoration-color: var(--rule);
+}
+
+.item-title a:hover,
+.pub-title a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.item-detail {
+  max-width: var(--measure-small);
+  margin-top: 0.1rem;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.item-meta {
+  margin-top: 0.2rem;
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin-top: 0.15rem;
+  font-family: var(--sans);
+  font-size: var(--text-small);
+}
+
+.plain-list > li + li {
+  margin-top: var(--space-1);
+}
+
+.plain-list {
+  max-width: var(--measure-small);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+/* ---------- Callout ---------- */
+
+.callout {
+  padding: var(--space-3);
+  border-radius: 4px;
+  background: var(--wash);
+}
+
+.callout h2 {
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- Small pieces ---------- */
+
+.heading-swatch {
+  display: inline-block;
+  margin-right: 0.55rem;
+  vertical-align: -1px;
+}
+
+.inline-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.45rem;
+}
+
+.papers-title {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.section-more {
+  margin-top: var(--space-3);
+}
+
+.filters + .year-list,
+.empty + .year-list {
+  margin-top: var(--space-4);
+}
+
+.preprint-list {
+  margin-top: var(--space-3);
+}
+
+/* On narrow screens the strip keeps each year beside its squares. */
+@media (max-width: 46rem) {
+  .record-row {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+
+  .record-row .row-when {
+    margin-bottom: 0;
+  }
+}
+
+/* ---------- Home: thesis line ---------- */
+
+/* The sentence sets its two subjects in their own voices: code in the
+   monospace face, prompts in the italic of the prose face. */
+.thesis {
+  margin-top: var(--space-3);
+  font-size: var(--text-lead);
+  line-height: 1.28;
+  letter-spacing: -0.006em;
+}
+
+/* Each clause keeps to its own line where the column is wide enough. */
+.thesis > span {
+  display: block;
+}
+
+.thesis code {
+  padding: 0.04em 0.28em 0.06em;
+  border-radius: 3px;
+  background: var(--wash);
+  font-family: var(--mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
+}
+
+/* ---------- Record strip: the squares arrive in order, like coverage filling in ---------- */
+
+@keyframes cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell {
+    animation: cell-in 340ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 6ms + 150ms);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cell:hover,
+  .cell[data-active] {
+    transform: scale(1.3);
+  }
+}
+
+/* ---------- Research: one agent, two prompts ---------- */
+
+.switch {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.switch-panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.pane {
+  padding: 0.75rem 0.95rem 0.95rem;
+  border-radius: 4px;
+  background: var(--wash);
+}
+
+.pane--page {
+  margin-top: var(--space-2);
+}
+
+.pane-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.pane-name span {
+  color: var(--ink-faint);
+}
+
+.pane pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+}
+
+.pane code {
+  font-family: inherit;
+}
+
+/* The prompt is natural language, so it is set in the prose face. */
+.prompt-text,
+.page-text {
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.page-text {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.page-text span {
+  color: var(--ink);
+}
+
+.switch-options {
+  display: inline-flex;
+  margin: 0 0 0.7rem;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: var(--text-meta);
+}
+
+.switch-options label {
+  cursor: pointer;
+}
+
+.switch-options span {
+  display: block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+}
+
+.switch-options input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.switch-options input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch-outcome {
+  min-height: 3.2em;
+  margin-top: var(--space-2);
+  line-height: 1.4;
+}
+
+.switch .note {
+  margin-top: var(--space-1);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prompt-text,
+  .switch-outcome p {
+    animation: settle 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (max-width: 40rem) {
+  .switch-panes {
+    grid-template-columns: 1fr;
+  }
+}

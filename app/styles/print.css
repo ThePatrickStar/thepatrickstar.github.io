@@ -1,0 +1,74 @@
+/* Printing: the pages should come out as a clean document, most of all the publication list. */
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --paper: #ffffff;
+    --wash: #ffffff;
+    --ink: #000000;
+    --ink-soft: #222222;
+    --ink-faint: #444444;
+    --rule: #999999;
+    --accent: #000000;
+    --accent-soft: transparent;
+    --gutter: 6.5rem;
+    --gap: 1.2rem;
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html {
+    font-size: 11px;
+  }
+
+  .site-nav,
+  .skip-link,
+  .theme-toggle,
+  .switch-options,
+  .filters,
+  .record-tip,
+  .site-footer ul {
+    display: none;
+  }
+
+  .site-header,
+  .site-footer,
+  .page {
+    width: 100%;
+  }
+
+  .page {
+    padding-block: var(--space-3) 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .pub,
+  .row,
+  .map,
+  .record {
+    break-inside: avoid;
+  }
+
+  .year-head {
+    break-after: avoid;
+  }
+
+  /* Browsers drop background colours in print unless told otherwise, and the strip is nothing but backgrounds. */
+  .cell,
+  .swatch {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .callout,
+  .map-layer,
+  .map-whole {
+    border: 1px solid var(--rule);
+  }
+}

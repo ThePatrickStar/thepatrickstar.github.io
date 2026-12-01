@@ -1,0 +1,96 @@
+/*
+ * Motion. Each rule here explains something that just happened: where the
+ * reader went, what a control did, or what changed on the page. Nothing loops
+ * and nothing delays reading. Movement sits inside the no-preference query, so
+ * readers who ask for reduced motion keep the colour changes and lose the travel.
+ */
+
+/* ---------- Colour only: kept for every reader ---------- */
+
+.chip,
+.theme-toggle,
+.switch-options span {
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out,
+    transform 110ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- The current page's underline travels between navigation items ---------- */
+
+  ::view-transition-group(nav-indicator) {
+    animation-duration: 340ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ---------- Controls give slightly under a press ---------- */
+
+  .chip:active,
+  .theme-toggle:active,
+  .switch-options label:active span {
+    transform: scale(0.96);
+  }
+
+  /* ---------- Colour scheme: the icon turns over, and the new scheme spreads from the button ---------- */
+
+  .theme-toggle svg {
+    transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :root[data-theme="dark"] .theme-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  /* While the scheme changes, ThemeToggle draws the reveal itself, so the default cross-fade is off. */
+  :root[data-switching]::view-transition-old(root),
+  :root[data-switching]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  :root[data-switching]::view-transition-group(nav-indicator) {
+    animation: none;
+  }
+
+  /* ---------- Publications: the list settles after a filter change ---------- */
+
+  .list-in {
+    animation: list-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ---------- A paper reached by a link draws its highlight ---------- */
+
+  .pub:target .row-what,
+  .pub[data-highlighted] .row-what {
+    animation: arrive 620ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
+  }
+
+  /* ---------- The strip's tooltip ---------- */
+
+  .record-tip {
+    animation: tip-in 130ms ease-out;
+  }
+}
+
+@keyframes list-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes arrive {
+  from {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-100% - 6px));
+  }
+}

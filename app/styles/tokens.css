@@ -1,0 +1,98 @@
+/*
+ * Design tokens. Every colour, typeface and measurement on the site comes from here.
+ *
+ * Type: Libertinus and Inconsolata are the typefaces of ACM papers, so the site
+ * reads like the papers it lists. Serif carries prose, monospace carries
+ * metadata such as years and venues.
+ *
+ * Colour: blue-black ink on a faintly cool paper, with every grey tinted from
+ * the ink so the page reads as one material. One accent, a deep claret, marks
+ * the way through the page: link underlines, the current page, keyboard focus,
+ * text selection and the dagger beside a student's name. It is used for
+ * nothing else. The research-theme colours appear only on marks, never on
+ * text, and were checked for colour-blind separation against both backgrounds.
+ */
+:root {
+  color-scheme: light;
+
+  --paper: #fbfdfe;
+  --wash: #f0f4f9;
+  --ink: #172135;
+  --ink-soft: #475366;
+  --ink-faint: #626c7e;
+  --rule: #d3dae3;
+  --accent: #8a2539;
+  --accent-soft: #ffe6e7;
+
+  --theme-fuzzing: #2a78d6;
+  --theme-ai: #1baf7a;
+  --theme-agents: #eb6834;
+  --theme-other: #9aa3ae;
+
+  /* The fallback faces are system fonts resized to Libertinus's width (see base.css),
+     so text barely moves when the real fonts arrive. */
+  --serif: "Libertinus Serif", "Libertinus Serif Fallback", "Times New Roman", Times, serif;
+  --sans: "Libertinus Sans", "Libertinus Sans Fallback", Arial, sans-serif;
+  --mono: "Inconsolata Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* The type scale, one size per role:
+     meta   years, venues and other data, in the monospace face
+     small  authors, details and notes
+     body   prose
+     mid    the site name and the year labels
+     lead   the sentence or paragraph that opens a page
+     title  the page title */
+  --text-meta: 0.875rem;
+  --text-small: 1rem;
+  --text-body: 1.25rem;
+  --text-mid: 1.375rem;
+  --text-lead: clamp(1.4rem, 1.15rem + 1vw, 1.625rem);
+  --text-title: clamp(2.25rem, 1.7rem + 2.4vw, 3.1rem);
+
+  /* The page is a narrow margin column for metadata beside a reading column. */
+  --gutter: 9.25rem;
+  --gap: 2rem;
+  --measure: 38rem;
+  /* Smaller text needs a shorter line to stay near 70 characters. */
+  --measure-small: 31rem;
+  --page: calc(var(--gutter) + var(--gap) + var(--measure));
+  --pad: clamp(1.15rem, 4.5vw, 2.5rem);
+
+  /* Spacing, by the job each step does:
+     1  between a mark and its label
+     2  between lines of a list
+     3  below a heading, and between entries of a list
+     4  around a figure inside a section
+     5  between sections of one group
+     6  between major groups
+     "pair" sits between 4 and 5, for two sections that belong together. */
+  --space-1: 0.35rem;
+  --space-2: 0.7rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+  --space-5: 3.5rem;
+  --space-6: 5rem;
+  --space-pair: 2.5rem;
+}
+
+/*
+ * The dark scheme. The site opens in light and does not follow the system
+ * setting. The button in the header sets data-theme="dark" on <html>.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0e1522;
+  --wash: #171f2e;
+  --ink: #e3e8f0;
+  --ink-soft: #b2bbc9;
+  --ink-faint: #8b96a7;
+  --rule: #2c3646;
+  --accent: #f0929e;
+  --accent-soft: #502228;
+
+  --theme-fuzzing: #3987e5;
+  --theme-ai: #199e70;
+  --theme-agents: #d95926;
+  --theme-other: #6c7480;
+}

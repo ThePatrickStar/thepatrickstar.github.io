@@ -1,219 +1,107 @@
-<div id="top"></div>
+# thepatrickstar.github.io
 
-<!-- PROJECT SHIELDS -->
-[![gh-pages-shield]][gh-pages-url]
-[![website-shield]][website-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
-[![LinkedIn][linkedin-shield]][linkedin-url]
+My personal website: <https://thepatrickstar.github.io>
 
+It is a React site built with [React Router](https://reactrouter.com/) and Vite. Every page is rendered to static HTML when the site is built, so GitHub Pages can serve it and it reads without JavaScript. Once loaded, it behaves like a normal React app.
 
+## Run it
 
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/noworneverev/react-vscode-portfolio">
-    <img src="./src/static/logo.svg" alt="Logo" width="80" >
-  </a>
+You need Node 26 or later.
 
-<h3 align="center">react-vscode-portfolio</h3>
+```sh
+npm install
+npm run dev        # development server with live reload
+```
 
-  <p align="center">
-    A vscode inspired portfolio project
-    <br />
-    <a href="https://github.com/noworneverev/react-vscode-portfolio/blob/main/README.md"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
-    <a href="https://noworneverev.github.io/">View Demo</a>
-    ·
-    <a href="https://github.com/noworneverev/react-vscode-portfolio/issues">Report Bug</a>
-    ·
-    <a href="https://github.com/noworneverev/react-vscode-portfolio/issues">Request Feature</a>
-  </p>
-</div>
+Before pushing:
 
+```sh
+npm test           # unit tests, and checks on the content files
+npm run typecheck
+npm run build      # writes the site to build/client
+npm run check      # checks the built pages and their links
+npm run preview    # serves build/client at http://127.0.0.1:4173
+```
 
+## Where things are
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#demonstration">Demonstration</a></li> 
-    <li><a href="#features">Features</a></li>        
-    <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+| Path | What it holds |
+|---|---|
+| `app/content/publications.json` | Every paper |
+| `app/content/news.ts` | The "Recent" list on the home page |
+| `app/content/profile.ts` | Positions, awards, grants, service, talks, courses, links |
+| `app/routes/` | One file per page. The prose of each page lives here. |
+| `app/components/` | Pieces shared between pages |
+| `app/lib/` | Logic with no React in it: sorting, filtering, validation |
+| `app/styles/` | CSS. `tokens.css` holds every colour, typeface and size. |
+| `scripts/` | Build helpers |
+| `test/` | Tests, run by Node's built-in test runner |
 
+## Common updates
 
+### Add a paper
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+Add an object to `app/content/publications.json`. Put it first among the papers of its year.
 
-[![Product Name Screen Shot][product-screenshot]](https://noworneverev.github.io/)
+```json
+{
+  "key": "li2027example",
+  "theme": "agents",
+  "year": 2027,
+  "venue": "ICSE",
+  "kind": "conference",
+  "rank": "A*",
+  "title": "The title, without a full stop",
+  "authors": ["First Author", "Yuekang Li"],
+  "supervised": ["First Author"],
+  "doi": "10.1145/1234567.1234568"
+}
+```
 
-The project is inspired by [Visual Studio Code](https://github.com/microsoft/vscode) and [caglarturali.github.io](https://github.com/caglarturali/caglarturali.github.io). The pages of the portfolio are powered by `markdown`, which make them easy to modify or add your own contents.
+- `theme` is `fuzzing`, `ai`, `agents` or `other`. It sets the paper's colour and where it appears in filters.
+- `kind` is `conference`, `journal`, `workshop`, `other` (demonstrations, industry tracks, companion volumes) or `preprint`.
+- `rank` is optional and only for main-track conference and journal papers.
+- `supervised` lists authors who are my research students.
+- `lead: true` marks a paper where I am first, joint-first or corresponding author.
+- `note` adds a line such as `"Oral presentation"`.
+- A paper links to its `doi`, or else its `arxiv` identifier, or else its `url`. Give it one of the three.
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+`npm test` checks the file and names any entry it rejects.
 
-### Built With
+To convert entries from my LaTeX CV:
 
-* [React.js](https://reactjs.org/)
-* [Material UI](https://github.com/mui/material-ui)
-* [react-markdown](https://github.com/remarkjs/react-markdown)
+```sh
+node scripts/import-cv.ts path/to/pub-2027.tex
+```
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+This prints JSON. Add a `theme` to each entry, then paste it in.
 
+To feature a paper on the home or research page, add its key to `selectedKeys` or `representativeKeys` in `app/content/publications.ts`.
 
-<!-- GETTING STARTED -->
-## Getting Started
+### Add a news item
 
-### Deploy
-   ```sh
-   npm run deploy
-   ```
+Add it at the top of `app/content/news.ts`. Dates are `"YYYY-MM"` or `"YYYY"`.
 
-### Installation
+### Update positions, awards, grants or courses
 
-1. Clone the repo
-   ```sh
-   git clone https://github.com/noworneverev/react-vscode-portfolio.git
-   ```
-2. Install NPM packages
-   ```sh
-   npm install
-   ```
-3. Enter your name in `.env.development`
-   ```js
-   REACT_APP_NAME=<your_name>
-   ```
-4. Add your markdown pages in `public/pages`
-5. Add your routes in `src/app/pages/page.ts`, make sure the names of pages are consistent with markdown files.
-    ```ts
-    export const pages = [
-      { index: 0, name: 'overview.md', route: '/overview' },
-      { index: 1, name: 'skills.md', route: '/skills' },
-      { index: 2, name: 'experience.md', route: '/experience' },
-      { index: 3, name: 'education.md', route: '/education' },
-      { index: 4, name: 'projects.md', route: '/projects' },  
-      { index: 5, name: 'certificates.md', route: '/certificates' },
-      { index: 6, name: 'accomplishments.md', route: '/accomplishments' },
-    ];
-    ```
-6. Add your social links in `src/app/pages/link.tsx`, which will appear in both sidebar and homepage.
-    ```ts
-    export const links = [
-      {
-        index: 0,
-        title: "Find me on Github",
-        href: "https://github.com/noworneverev",
-        icon: <FaGithub />,
-      },
-    ];
-    ```
-7. Runs the app in the development mode
-   ```sh
-   npm start
-   ```   
-8. Deploy your own portfolio,  
-   - modify homepage property in `package.json` 
-   ```
-   "homepage": "https://{username}.github.io/{repo-name}"
-   ```
-   > \* For a [project site](https://pages.github.com/#project-site), that's the format. For a [user site](https://pages.github.com/#user-site), the format is: `https://{username}.github.io`. You can read more about the `homepage` property in the ["GitHub Pages" section](https://create-react-app.dev/docs/deployment/#github-pages) of the `create-react-app` documentation.   
-  
+Edit `app/content/profile.ts`.
 
+### Change the text of a page
 
-   - modify Google Analytic measurement id in `.env.production`
-   ```
-   REACT_APP_NAME=<your_name>
-   REACT_APP_MEASUREMENT_ID=<your_measurement_id>   
-   ```
+Edit the page's file in `app/routes/`.
 
+## Publishing
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+Pushing to `main` runs `.github/workflows/deploy.yml`. It runs the tests, the type check, the build and the build check. If they all pass, it commits the built site to the `gh-pages` branch, which GitHub Pages serves. A failing test or check stops the deploy, and the live site stays as it was.
 
-## Demonstration
+The `gh-pages` branch keeps its history, so an earlier version of the site can be restored by reverting a commit there.
 
-- The project is deployed to following two domains, and they are in synchronization.
-  - user site: [https://noworneverev.github.io/](https://noworneverev.github.io/)
-  - project site: [https://noworneverev.github.io/react-vscode-portfolio/](https://noworneverev.github.io/react-vscode-portfolio/)
+## Adding a web app
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+A new page or app is a new route:
 
-<!-- USAGE EXAMPLES -->
-## Features
+1. Create `app/routes/my-app.tsx` that exports a React component.
+2. Add `route("lab/my-app", "routes/my-app.tsx")` to `app/routes.ts`.
+3. Add `"/lab/my-app"` to `prerender` in `react-router.config.ts`, so the page gets its own HTML file. The build fails if this list names a page that has no route.
 
-- Powered by markdown
-- Dark mode and light mode available
-- Closable tabs
-- Collapsible explorer
-- Responsive web design
-- Google Analytics supported
-- Auto-deploy to gh-pages with github actions ready
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-<!-- LICENSE -->
-## License
-
-Distributed under the MIT License. See `LICENSE.md` for more information.
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-
-
-<!-- CONTACT -->
-## Contact
-
-Yan-Ying Liao - [Personal Portfolio](https://noworneverev.github.io/) - n9102125@gmail.com
-
-Project Link: [https://github.com/noworneverev/react-vscode-portfolio](https://github.com/noworneverev/react-vscode-portfolio)
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-
-
-<!-- ACKNOWLEDGMENTS -->
-## Acknowledgments
-
-* [Img Shields](https://shields.io)
-* [GitHub Pages](https://pages.github.com)
-* [React Icons](https://react-icons.github.io/react-icons/search)
-* [caglarturali.github.io](https://github.com/caglarturali/caglarturali.github.io)
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[forks-shield]: https://img.shields.io/github/forks/noworneverev/react-vscode-portfolio
-[forks-url]: https://github.com/noworneverev/react-vscode-portfolio/network/members
-[stars-shield]: https://img.shields.io/github/stars/noworneverev/react-vscode-portfolio
-[stars-url]: https://github.com/noworneverev/react-vscode-portfolio/stargazers
-[issues-shield]: https://img.shields.io/github/issues/noworneverev/react-vscode-portfolio
-[issues-url]: https://github.com/noworneverev/react-vscode-portfolio/issues
-[license-shield]: https://img.shields.io/github/license/noworneverev/react-vscode-portfolio
-[license-url]: https://github.com/noworneverev/react-vscode-portfolio/blob/master/LICENSE.md
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=flat&logo=linkedin&colorB=555
-[linkedin-url]: https://www.linkedin.com/in/yan-ying-liao/
-[product-screenshot]: ./src/static/screenshot.gif
-[gh-pages-shield]: https://img.shields.io/github/deployments/noworneverev/noworneverev.github.io/github-pages
-[gh-pages-url]: https://github.com/noworneverev/noworneverev.github.io/deployments
-[website-shield]:https://img.shields.io/website?url=https%3A%2F%2Fnoworneverev.github.io%2F
-[website-url]: https://noworneverev.github.io/
+Each route is bundled separately, so an app adds nothing to the size of the other pages. Code that needs the browser (canvas, WebAssembly, local storage) should run inside `useEffect` or an event handler, because the page is first rendered without a browser at build time.

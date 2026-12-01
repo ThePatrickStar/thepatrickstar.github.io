@@ -1,0 +1,282 @@
+/*
+ * Page structure.
+ *
+ * Wide screens have two columns: a narrow margin column for metadata (years,
+ * venues, dates, the portrait) and a reading column. `.cols` sets up the two
+ * columns and puts its children in the reading column. `.full` spans both.
+ * `.row` is one line of a list: its `.row-when` sits in the margin and its
+ * `.row-what` in the reading column. Narrow screens stack everything.
+ */
+
+.site-header,
+.site-footer,
+.page {
+  width: min(100% - 2 * var(--pad), var(--page));
+  margin-inline: auto;
+}
+
+/* Header */
+
+.skip-link {
+  position: absolute;
+  left: var(--pad);
+  top: -4rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: var(--text-small);
+  text-decoration: none;
+  border-radius: 0 0 4px 4px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-name {
+  margin-right: auto;
+  font-size: var(--text-mid);
+  text-decoration: none;
+}
+
+.site-name:hover {
+  color: inherit;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 3.2vw, 1.9rem);
+}
+
+.site-nav a {
+  position: relative;
+  display: block;
+  padding-block: 0.3rem;
+  font-family: var(--sans);
+  font-size: var(--text-small);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover {
+  color: inherit;
+  border-bottom-color: var(--rule);
+}
+
+/* The current page carries a claret underline. It is its own element so that
+   it can travel between items when the page changes (see motion.css). */
+.site-nav a[aria-current="page"] {
+  border-bottom-color: transparent;
+}
+
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--accent);
+  view-transition-name: nav-indicator;
+}
+
+/* Columns */
+
+.page {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+
+.cols > * {
+  grid-column: 2;
+}
+
+.cols > .full {
+  grid-column: 1 / -1;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: baseline;
+}
+
+/* Metadata is set flush against the reading column, as in a CV. */
+.row-when {
+  grid-column: 1;
+  text-align: right;
+}
+
+.row-what {
+  grid-column: 2;
+}
+
+/* Vertical rhythm */
+
+/* Three intervals give the page its rhythm: a generous break between major
+   groups, the regular one between sections of a group, and a tight one
+   between two sections that belong together. */
+.section {
+  margin-top: var(--space-5);
+}
+
+.section--major {
+  margin-top: var(--space-6);
+}
+
+.section--paired {
+  margin-top: var(--space-pair);
+}
+
+.section > h2,
+.section-title {
+  margin-bottom: var(--space-3);
+}
+
+.prose > * + * {
+  margin-top: 0.8em;
+}
+
+.prose > h3 {
+  margin-top: var(--space-4);
+}
+
+.rows > * + * {
+  margin-top: var(--space-2);
+}
+
+.rows--loose > * + * {
+  margin-top: var(--space-3);
+}
+
+/* Footer */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+/* Narrow screens: one column, metadata above its content. */
+
+@media (max-width: 46rem) {
+  .cols,
+  .row {
+    display: block;
+  }
+
+  .row-when {
+    display: block;
+    margin-bottom: 0.1rem;
+    text-align: left;
+  }
+
+  .page {
+    padding-block: var(--space-4) var(--space-5);
+  }
+
+  .section {
+    margin-top: var(--space-4);
+  }
+
+  .section--major {
+    margin-top: var(--space-5);
+  }
+
+  .section--paired {
+    margin-top: 1.6rem;
+  }
+}
+
+/* On phones the navigation stays on one line. */
+@media (max-width: 30rem) {
+  .site-nav ul {
+    gap: 0 0.85rem;
+  }
+
+  .site-nav a {
+    font-size: var(--text-meta);
+  }
+}
+
+/* Colour scheme button */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.7rem 0.22rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: var(--text-meta);
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink-faint);
+}
+
+/* On narrow screens the button sits beside the name, and the navigation takes its own line. */
+@media (max-width: 46rem) {
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* On touch screens every control is at least 44px tall, whatever its visible size. */
+@media (pointer: coarse) {
+  .site-nav a {
+    padding-block: 0.7rem;
+  }
+
+  .theme-toggle,
+  .chip {
+    min-height: 2.75rem;
+  }
+
+  .switch-options span {
+    padding-block: 0.6rem;
+  }
+
+  .contact a,
+  .site-footer a,
+  .inline-links a {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+
+  .check {
+    min-height: 2.75rem;
+  }
+}

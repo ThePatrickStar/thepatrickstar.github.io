@@ -2,7 +2,7 @@
  * Facts about me that appear across the site. Edit them here and every page
  * that shows them updates. Prose lives in the page files under app/routes/.
  */
-import type { Course, DatedItem, Grant, LinkItem } from "../lib/types.ts";
+import type { Course, DatedItem, Grant, LinkItem, TeachingTool } from "../lib/types.ts";
 
 export const SITE_URL = "https://thepatrickstar.github.io";
 
@@ -263,6 +263,16 @@ export const educationOutputs: LinkItem[] = [
   {
     label: "Exploring Trust in Human-LLM Feedback Systems: Observation of Student Behaviour in Software Engineering Education",
     href: "https://doi.org/10.1145/3770761.3777342",
+  },
+];
+
+/** Teaching tools I built. Each is its own site; this site only links to them. */
+export const teachingTools: TeachingTool[] = [
+  {
+    name: "WebSeed",
+    href: "https://webseed-labs.github.io/",
+    description:
+      "SEED Security Labs in the web browser. Each lab runs a small Linux machine in the page, so students practise without installing anything.",
   },
 ];
 

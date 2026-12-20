@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import { ProspectiveStudents } from "../components/ProspectiveStudents.tsx";
-import { courses, educationOutputs, supervision } from "../content/profile.ts";
+import { courses, educationOutputs, supervision, teachingTools } from "../content/profile.ts";
 import { pageMeta } from "../lib/seo.ts";
 
 export function meta() {
@@ -69,6 +69,19 @@ export default function Teaching() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="section" aria-labelledby="teaching-tools">
+        <h2 id="teaching-tools">Teaching tools</h2>
+        <div className="prose">
+          <ul className="plain-list">
+            {teachingTools.map((tool) => (
+              <li key={tool.href}>
+                <a href={tool.href}>{tool.name}</a>: {tool.description}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="section" aria-labelledby="education-research">

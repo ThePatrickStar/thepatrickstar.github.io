@@ -53,6 +53,12 @@ export interface LinkItem {
   href: string;
 }
 
+export interface TeachingTool {
+  name: string;
+  href: string;
+  description: string;
+}
+
 /** A line with a year or date beside it: an award, a role, a talk. */
 export interface DatedItem {
   /** Shown in the margin, for example "2025" or "2024–2026". */
